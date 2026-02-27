@@ -1,0 +1,784 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ISTA 161 Portfolio - Danil Chaikin</title>
+  <meta name="description" content="ISTA 161 Comprehensive Portfolio - Ethics in a Digital World." />
+  <style>
+    :root{
+      --bg: #0b1020;
+      --panel: rgba(255,255,255,.06);
+      --panel2: rgba(255,255,255,.08);
+      --text: rgba(255,255,255,.92);
+      --muted: rgba(255,255,255,.72);
+      --faint: rgba(255,255,255,.55);
+      --border: rgba(255,255,255,.10);
+      --shadow: 0 14px 40px rgba(0,0,0,.35);
+      --accent: #7c5cff;
+      --accent2: #3dd6c3;
+      --radius: 18px;
+      --max: 1040px;
+    }
+
+    /* Light theme */
+    [data-theme="light"]{
+      --bg:#f6f7fb;
+      --panel: rgba(15,23,42,.05);
+      --panel2: rgba(15,23,42,.08);
+      --text: rgba(15,23,42,.92);
+      --muted: rgba(15,23,42,.72);
+      --faint: rgba(15,23,42,.55);
+      --border: rgba(15,23,42,.12);
+      --shadow: 0 14px 40px rgba(2,6,23,.10);
+      --accent: #5b5cff;
+      --accent2: #06b6d4;
+    }
+
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial;
+      line-height:1.6;
+      color: var(--text);
+      background:
+        radial-gradient(1100px 520px at 15% -10%, rgba(124,92,255,.28), transparent 60%),
+        radial-gradient(900px 520px at 90% 0%, rgba(61,214,195,.18), transparent 55%),
+        var(--bg);
+      min-height:100vh;
+    }
+    a{color:inherit}
+    .wrap{max-width:var(--max); margin:0 auto; padding:22px 16px 88px}
+
+    /* Progress bar */
+    .progress{
+      position:fixed; inset:0 0 auto 0; height:3px; z-index:50;
+      background: transparent;
+    }
+    .progress > div{
+      height:100%;
+      width:0%;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      box-shadow: 0 0 18px rgba(124,92,255,.45);
+    }
+
+    /* Top bar */
+    .topbar{
+      position:sticky; top:0; z-index:40;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      background: linear-gradient(180deg, rgba(0,0,0,.25), rgba(0,0,0,0));
+      border-bottom: 1px solid transparent;
+      padding:10px 0 10px;
+    }
+    [data-theme="light"] .topbar{
+      background: linear-gradient(180deg, rgba(246,247,251,.85), rgba(246,247,251,0));
+    }
+    .topbar-inner{
+      max-width:var(--max);
+      margin:0 auto;
+      padding:0 16px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+    }
+    .brand{
+      display:flex; align-items:center; gap:10px;
+      text-decoration:none;
+    }
+    .logo{
+      width:34px; height:34px; border-radius:12px;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      box-shadow: 0 10px 28px rgba(124,92,255,.28);
+    }
+    .brand b{font-size:14px; letter-spacing:.2px}
+    .brand span{display:block; font-size:12px; color:var(--muted)}
+    .actions{display:flex; gap:10px; align-items:center}
+    .btn{
+      border:1px solid var(--border);
+      background: var(--panel);
+      color: var(--text);
+      padding:8px 10px;
+      border-radius: 999px;
+      cursor:pointer;
+      display:inline-flex; align-items:center; gap:8px;
+      box-shadow: none;
+    }
+    .btn.toc-toggle{display:none}
+    .btn:hover{background: var(--panel2)}
+    .btn small{color:var(--muted)}
+    .kbd{
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+      font-size:11px;
+      padding:2px 6px;
+      border:1px solid var(--border);
+      border-bottom-width:2px;
+      border-radius:8px;
+      color: var(--muted);
+      background: rgba(0,0,0,.08);
+    }
+    [data-theme="light"] .kbd{background: rgba(15,23,42,.05)}
+
+    /* Hero */
+    .hero{
+      margin-top:14px;
+      border:1px solid var(--border);
+      border-radius: calc(var(--radius) + 6px);
+      background: linear-gradient(180deg, rgba(255,255,255,.07), rgba(255,255,255,.03));
+      box-shadow: var(--shadow);
+      padding: 26px 22px;
+      overflow:hidden;
+      position:relative;
+    }
+    .hero::after{
+      content:"";
+      position:absolute; right:-140px; top:-140px;
+      width:340px; height:340px;
+      background: radial-gradient(circle at 30% 30%, rgba(124,92,255,.35), transparent 60%);
+      filter: blur(2px);
+      transform: rotate(12deg);
+    }
+    .pill{
+      display:inline-flex; gap:8px; align-items:center;
+      padding:7px 10px;
+      border-radius:999px;
+      border:1px solid var(--border);
+      background: rgba(255,255,255,.04);
+      color: var(--muted);
+      font-size:13px;
+    }
+    .hero h1{
+      margin:14px 0 6px;
+      font-size: 34px;
+      letter-spacing:.2px;
+    }
+    .hero p{
+      margin:0;
+      max-width: 70ch;
+      color: var(--muted);
+    }
+    .hero-meta{
+      margin-top:14px;
+      display:flex; flex-wrap:wrap;
+      gap:10px;
+    }
+    .tag{
+      border:1px solid var(--border);
+      background: var(--panel);
+      padding:6px 10px;
+      border-radius:999px;
+      font-size:13px;
+      color: var(--muted);
+    }
+
+    /* Layout */
+    .grid{
+      display:grid;
+      grid-template-columns: 300px 1fr;
+      gap:16px;
+      margin-top:16px;
+      align-items:start;
+    }
+    @media (max-width: 920px){
+      .grid{grid-template-columns: 1fr}
+      .side{
+        position: static;
+        top: auto;
+      }
+    }
+
+    /* Sidebar */
+    .side{
+      position:sticky;
+      top:74px;
+      border:1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--panel);
+      padding:14px;
+      box-shadow: var(--shadow);
+    }
+    .side h3{
+      margin:6px 0 10px;
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: .12em;
+      color: var(--muted);
+    }
+    .toc{
+      display:flex;
+      flex-direction:column;
+      gap:8px;
+    }
+    .toc a{
+      text-decoration:none;
+      border:1px solid transparent;
+      padding:10px 10px;
+      border-radius: 12px;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      color: var(--muted);
+      background: rgba(255,255,255,.02);
+    }
+    .toc a:hover{
+      border-color: var(--border);
+      background: rgba(255,255,255,.04);
+      color: var(--text);
+    }
+    .toc a.active{
+      border-color: rgba(124,92,255,.55);
+      background: rgba(124,92,255,.12);
+      color: var(--text);
+    }
+    .toc a .dot{
+      width:8px; height:8px; border-radius:999px;
+      background: rgba(255,255,255,.25);
+    }
+    .toc a.active .dot{
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+    }
+    .side .hint{
+      margin-top:12px;
+      padding-top:12px;
+      border-top:1px solid var(--border);
+      color: var(--faint);
+      font-size: 13px;
+    }
+
+    .menu-backdrop{
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,.45);
+      z-index: 65;
+    }
+
+    /* Main content */
+    main{
+      display:flex;
+      flex-direction:column;
+      gap:16px;
+    }
+    .card{
+      border:1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--panel);
+      box-shadow: var(--shadow);
+      padding:18px 18px;
+    }
+    .card h2{
+      margin:0 0 8px;
+      font-size: 20px;
+      letter-spacing:.2px;
+    }
+    .card p{margin:10px 0; color: var(--muted)}
+    .meta{
+      display:flex; flex-wrap:wrap; gap:8px;
+      margin-top:10px;
+    }
+    .chip{
+      font-size:12px;
+      color: var(--muted);
+      border:1px solid var(--border);
+      background: rgba(255,255,255,.03);
+      padding:5px 9px;
+      border-radius: 999px;
+    }
+    .quote{
+      margin-top:12px;
+      border-left: 3px solid rgba(124,92,255,.55);
+      padding: 10px 12px;
+      background: rgba(124,92,255,.08);
+      border-radius: 12px;
+      color: var(--muted);
+      font-style: italic;
+    }
+    .section-title{
+      margin:0 0 10px;
+      font-size: 13px;
+      letter-spacing:.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    /* Footer */
+    footer{
+      margin-top: 24px;
+      text-align:center;
+      color: var(--faint);
+      font-size: 13px;
+    }
+
+    /* Back to top */
+    .toTop{
+      position: fixed;
+      right: 16px;
+      bottom: 16px;
+      z-index: 60;
+      display:none;
+    }
+    .toTop .btn{box-shadow: var(--shadow)}
+    .toTop.show{display:block}
+
+    /* Selection */
+    ::selection{
+      background: rgba(124,92,255,.35);
+    }
+
+    /* Tablet and mobile refinements */
+    @media (max-width: 768px){
+      .wrap{
+        padding: 14px 12px 80px;
+      }
+      .topbar{
+        padding: 8px 0;
+      }
+      .topbar-inner{
+        padding: 0 12px;
+      }
+      .hero{
+        margin-top: 10px;
+        padding: 20px 14px;
+      }
+      .hero h1{
+        margin-top: 10px;
+        font-size: 28px;
+        line-height: 1.2;
+      }
+      .hero-meta{
+        gap: 8px;
+      }
+      .tag{
+        font-size: 12px;
+        padding: 5px 8px;
+      }
+      .card{
+        padding: 14px 12px;
+      }
+      .card h2{
+        font-size: 18px;
+      }
+      .side{
+        display: none;
+        position: fixed;
+        left: 12px;
+        right: 12px;
+        top: 62px;
+        max-height: calc(100vh - 86px);
+        overflow: auto;
+        padding: 12px;
+        z-index: 70;
+        background: #121933;
+        border-color: rgba(255,255,255,.2);
+        box-shadow: 0 22px 42px rgba(0,0,0,.5);
+      }
+      [data-theme="light"] .side{
+        background: #ffffff;
+        border-color: rgba(15,23,42,.22);
+        box-shadow: 0 20px 36px rgba(2,6,23,.18);
+      }
+      .side.open{
+        display: block;
+      }
+      .toc{
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+      }
+      .toc a{
+        min-height: 44px;
+        font-size: 14px;
+      }
+      .btn.toc-toggle{
+        display: inline-flex;
+      }
+    }
+
+    /* Phone-specific layout */
+    @media (max-width: 640px){
+      .topbar-inner{
+        gap: 8px;
+      }
+      .brand{
+        min-width: 0;
+      }
+      .brand b{
+        font-size: 13px;
+      }
+      .brand span{
+        font-size: 11px;
+      }
+      .logo{
+        width: 30px;
+        height: 30px;
+      }
+      .actions .btn{
+        padding: 7px 9px;
+      }
+      .actions .btn small{
+        display: none;
+      }
+      .hero::after{
+        width: 260px;
+        height: 260px;
+        right: -130px;
+        top: -130px;
+      }
+      .pill{
+        font-size: 12px;
+        padding: 6px 9px;
+      }
+      .hero h1{
+        font-size: 24px;
+      }
+      .card h2{
+        font-size: 17px;
+      }
+      .section-title{
+        font-size: 12px;
+      }
+      .toc{
+        grid-template-columns: 1fr;
+      }
+      .side .hint{
+        display: none;
+      }
+      .toTop{
+        right: 10px;
+        bottom: 10px;
+      }
+    }
+  </style>
+</head>
+
+<body data-theme="dark">
+  <div class="progress" aria-hidden="true"><div id="progressBar"></div></div>
+
+  <div class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#top">
+        <div class="logo" aria-hidden="true"></div>
+        <div>
+          <b>ISTA 161 Portfolio</b>
+          <span>Ethics in a Digital World</span>
+        </div>
+      </a>
+
+      <div class="actions">
+        <button class="btn toc-toggle" id="tocToggleBtn" type="button" title="Open contents menu" aria-controls="mobileToc" aria-expanded="false">
+          Menu
+        </button>
+        <button class="btn" id="themeBtn" type="button" title="Toggle theme">
+          <span id="themeIcon">D</span>
+          <small id="themeText">Dark</small>
+        </button>
+      </div>
+    </div>
+  </div>
+  <div class="menu-backdrop" id="menuBackdrop" hidden></div>
+
+  <div class="wrap" id="top">
+    <header class="hero">
+      <div class="pill">Spring 2026 • ISTA 161</div>
+      <h1>Comprehensive Portfolio</h1>
+      <p>
+        Exploring ethics, data, and responsibility across the data lifecycle - from digitization to long-term preservation.
+      </p>
+      <div class="hero-meta">
+        <div class="tag"><b>Prepared by:</b> Danil Chaikin</div>
+        <div class="tag"><b>Location:</b> Petropavlovsk, Kazakhstan</div>
+        <div class="tag"><b>Focus:</b> Data Ethics • Privacy • Accountability</div>
+      </div>
+    </header>
+
+    <div class="grid">
+      <!-- Sidebar TOC -->
+      <aside class="side" id="mobileToc" aria-label="Table of contents">
+        <h3>Contents</h3>
+        <div class="toc" id="toc">
+          <a href="#intro"><span>Introduction</span> <span class="dot"></span></a>
+          <a href="#week1"><span>Week 1</span> <span class="dot"></span></a>
+          <a href="#week2"><span>Week 2</span> <span class="dot"></span></a>
+          <a href="#week3"><span>Week 3</span> <span class="dot"></span></a>
+          <a href="#week4"><span>Week 4</span> <span class="dot"></span></a>
+          <a href="#week5"><span>Week 5</span> <span class="dot"></span></a>
+          <a href="#week6"><span>Week 6</span> <span class="dot"></span></a>
+          <a href="#conclusion"><span>Conclusion</span> <span class="dot"></span></a>
+        </div>
+      </aside>
+
+      <!-- Main -->
+      <main>
+        <section class="card" id="intro">
+          <div class="section-title">Introduction</div>
+          <h2>Ethics in the Digital Lifecycle</h2>
+          <p>
+            Throughout this semester in ISTA 161, I have come to understand that ethics is not a separate topic from technology, but something embedded in every stage of digital systems. From the moment data is created and collected to the point where it is preserved or permanently destroyed, ethical considerations shape how responsibly we operate in the digital world.
+          </p>
+          <p>
+            As a programming student from Petropavlovsk, Kazakhstan, technology plays a central role in both my academic and everyday life. I work with data, software systems, and digital platforms regularly, which makes questions about privacy, accountability, and fairness practical concerns. This course allowed me to connect theoretical readings with real technological practices such as artificial intelligence, data cleaning, regulation, research integrity, and long-term preservation.
+          </p>
+          <p>
+            This portfolio traces my development across Weeks 1-6, following the data lifecycle as a conceptual framework. Each section reflects not only on the assigned readings, but also on how these concepts apply to modern digital systems and my future professional responsibilities. Over time, I began to see that ethical decision-making is foundational to trust, sustainability, and responsible innovation.
+          </p>
+          <div class="meta">
+            <span class="chip">digitization</span>
+            <span class="chip">data lifecycle</span>
+            <span class="chip">privacy</span>
+            <span class="chip">trust</span>
+          </div>
+        </section>
+
+        <section class="card" id="week1">
+          <div class="section-title">Week 1</div>
+          <h2>Digitization vs. Digitalization - Ethical Issues in Technology</h2>
+          <p>
+            My name is Danil, and I am from Petropavlovsk, Kazakhstan. I am currently in my third year of a programming program, and I am particularly interested in software development and data analysis. Technology plays a key role in my studies and daily life. As a student, I spend a lot of time on projects, writing code, and learning new tools that I can use professionally.
+          </p>
+          <p>
+            According to Brennen and Kreiss, digitization is the process of converting analog information into digital format while preserving its content. Digitalization refers to broader social and organizational change caused by technology. In my life, scanning a paper document into PDF is digitization, while the transition from traditional to distance learning is digitalization.
+          </p>
+          <p>
+            Based on Schoentgen and Wilkinson, key ethical issues include privacy, power and control, and digital inequality. I consider privacy the most critical issue because loss of personal data control can lead to surveillance, discrimination, and manipulation. I also reflected on AI: this technology is rapidly developing, but raises questions about trust, bias, and social impact.
+          </p>
+          <div class="quote">Key focus: privacy, power/control, digital inequality</div>
+          <div class="meta">
+            <span class="chip">Brennen & Kreiss</span>
+            <span class="chip">Schoentgen & Wilkinson</span>
+          </div>
+        </section>
+
+        <section class="card" id="week2">
+          <div class="section-title">Week 2</div>
+          <h2>What Is Data? Data Science and the Data Lifecycle</h2>
+          <p>
+            According to Gutman and Goldmeier, data can be understood as raw facts and observations that become useful only after proper organization and analysis in context. This definition matches my experience: raw data alone has limited value if we do not know how to interpret or apply it.
+          </p>
+          <p>
+            In personal projects, I worked with user profiles, activity logs, and structured records. These experiences showed me that data is not only numbers and symbols, but also a representation of real people, actions, and decisions. Berman and co-authors describe data science as a field combining analytics, technology, and domain expertise to create value from data.
+          </p>
+          <p>
+            The data lifecycle includes collection, storage, processing, analysis, and deletion. I find this model useful, but it should include continuous monitoring and feedback because modern systems constantly change. Ethical management across the lifecycle requires transparency, consent, security, and fairness at each stage.
+          </p>
+          <div class="quote">Key focus: data ethics across collection, storage, processing, analysis, deletion</div>
+          <div class="meta">
+            <span class="chip">Gutman & Goldmeier</span>
+            <span class="chip">Berman et al.</span>
+          </div>
+        </section>
+
+        <section class="card" id="week3">
+          <div class="section-title">Week 3</div>
+          <h2>Data Cleaning - Quality as an Ethical Requirement</h2>
+          <p>
+            Data cleaning is the process of identifying, correcting, and managing errors to make datasets accurate, consistent, and suitable for analysis. In practice, this includes missing values, duplicates, outliers, and inconsistent entries. The goal is not to make data perfect, but to make conclusions reliable and valid.
+          </p>
+          <p>
+            Van den Broeck et al. describe three phases: screening, diagnostic, and treatment. Screening identifies potential problems; diagnostic explains why they occurred; treatment determines how to address them. This sequence matters because different data errors require different solutions and different levels of caution.
+          </p>
+          <p>
+            Data quality is also an ethical issue. In medical and social contexts, unclean data can lead to harmful decisions and loss of trust. Even in qualitative research, small transcription or context errors may distort meaning. As Koltay argues, quality dimensions such as accuracy and reliability are not only technical standards but also ethical requirements.
+          </p>
+          <div class="quote">Key focus: screening, diagnosis, treatment - and the social harm of bad data</div>
+          <div class="meta">
+            <span class="chip">Van den Broeck et al.</span>
+            <span class="chip">Koltay</span>
+          </div>
+        </section>
+
+        <section class="card" id="week4">
+          <div class="section-title">Week 4</div>
+          <h2>GDPR, Accountability, and Research Standards</h2>
+          <p>
+            The GDPR is an EU law designed to protect personal and sensitive data by requiring transparency, accountability, and user consent. I consider the right to be forgotten especially important because digital traces can remain online indefinitely and affect future opportunities. This right strengthens user control in digital environments.
+          </p>
+          <p>
+            Law and ethics overlap but are not identical. Law establishes enforceable minimum standards, while ethics asks what is morally right, even when an action is legally permitted. A company can legally collect data while still being ethically problematic if users do not fully understand what they are consenting to.
+          </p>
+          <p>
+            Rosnow and Rosenthal show that research standards such as informed consent, confidentiality, validity, and reproducibility protect participants and improve scientific quality. Academic settings often have stronger review mechanisms like IRB oversight. Overall, this week highlighted that responsible data practice requires both regulation and ethical judgment.
+          </p>
+          <div class="quote">Key focus: rights, regulation vs ethics, IRB, reproducibility</div>
+          <div class="meta">
+            <span class="chip">Alby</span>
+            <span class="chip">Rosnow & Rosenthal</span>
+          </div>
+        </section>
+
+        <section class="card" id="week5">
+          <div class="section-title">Week 5</div>
+          <h2>Research Misconduct - Integrity, Consent, and Publishing Ethics</h2>
+          <p>
+            The most troubling unethical research practice for me is data falsification or fabrication. It directly damages scientific trust and reproducibility because researchers intentionally present false evidence. This can mislead other scholars, policymakers, and the public, and can influence decisions long after publication.
+          </p>
+          <p>
+            Informed consent is another central principle. Participants should know the purpose, risks, and conditions of a study before agreeing. In digital contexts this is especially important, because personal data can be redistributed or repurposed. Useful outcomes do not justify bypassing consent.
+          </p>
+          <p>
+            Honest reporting is fundamental to research integrity. Selective reporting, self-plagiarism, and undisclosed AI-generated writing can distort what is genuinely original and what contribution was actually made. Scientific progress depends on transparency, critical review, and accurate representation of methods and results.
+          </p>
+          <div class="quote">Key focus: fabrication, informed consent, honest reporting, self-plagiarism</div>
+          <div class="meta">
+            <span class="chip">Warsy & Warsy</span>
+            <span class="chip">academic integrity</span>
+          </div>
+        </section>
+
+        <section class="card" id="week6">
+          <div class="section-title">Week 6</div>
+          <h2>Preservation, Reuse, and Responsible Destruction</h2>
+          <p>
+            Preservation in data curation means maintaining not only files, but also long-term usability, context, and integrity. It requires planning in advance: choosing durable formats, documenting metadata, and following repository standards so data remains understandable for future users.
+          </p>
+          <p>
+            Format migration is a practical method for long-term access. As technology evolves, older formats may become unreadable, so organizations periodically migrate data to sustainable standards such as CSV, XML, or archival document formats. This process must be controlled carefully to avoid losing metadata or detail.
+          </p>
+          <p>
+            Ethical stewardship also includes responsible deletion. Curation should not continue automatically if data loses value, becomes legally restricted, or must be removed for privacy reasons. Secure wiping and the right to be forgotten show that ethical lifecycle management must balance preservation with legitimate destruction.
+          </p>
+          <div class="quote">Key focus: format migration, metadata, reuse monitoring, secure wiping</div>
+          <div class="meta">
+            <span class="chip">Johnston</span>
+            <span class="chip">NIST (2014)</span>
+          </div>
+        </section>
+
+        <section class="card" id="conclusion">
+          <div class="section-title">Conclusion</div>
+          <h2>Responsibility in Every Stage of Data</h2>
+          <p>
+            From Week 1 to Week 6, my understanding of digital ethics evolved from general concerns about privacy and technology to a structured awareness of the full data lifecycle and its ethical implications. I explored digitization and digitalization, the meaning of data and data science, data cleaning, legal frameworks like GDPR, research integrity, and long-term preservation.
+          </p>
+          <p>
+            One key realization is that ethical responsibility does not end after data is collected or analyzed. It extends to documentation, reuse, migration, and deletion. Concepts such as informed consent, accountability, transparency, reproducibility, and the right to be forgotten show that ethical systems must balance innovation with protection of human rights.
+          </p>
+          <p>
+            This course strengthened my view that information systems professionals manage more than code and databases; they manage trust. As a future software developer and data professional, I see ethical reflection as a practical requirement for responsible innovation.
+          </p>
+          <div class="meta">
+            <span class="chip">trust</span>
+            <span class="chip">transparency</span>
+            <span class="chip">accountability</span>
+            <span class="chip">human-centered tech</span>
+          </div>
+        </section>
+
+        <footer>
+          Built as a web portfolio for ISTA 161 - Spring 2026.
+        </footer>
+      </main>
+    </div>
+  </div>
+
+  <div class="toTop" id="toTop">
+    <button class="btn" type="button" onclick="window.scrollTo({top:0, behavior:'smooth'})">Top <small>Up</small></button>
+  </div>
+
+  <script>
+    // Progress bar
+    const bar = document.getElementById('progressBar');
+    function updateProgress(){
+      const scrollTop = window.scrollY || document.documentElement.scrollTop;
+      const docHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+      const p = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+      bar.style.width = p.toFixed(2) + '%';
+    }
+    window.addEventListener('scroll', updateProgress);
+    updateProgress();
+
+    // Back to top
+    const toTop = document.getElementById('toTop');
+    window.addEventListener('scroll', () => {
+      toTop.classList.toggle('show', window.scrollY > 500);
+    });
+
+    // Theme toggle with localStorage
+    const themeBtn = document.getElementById('themeBtn');
+    const themeIcon = document.getElementById('themeIcon');
+    const themeText = document.getElementById('themeText');
+    const root = document.body;
+
+    function setTheme(theme){
+      root.setAttribute('data-theme', theme);
+      const isLight = theme === 'light';
+      themeIcon.textContent = isLight ? 'L' : 'D';
+      themeText.textContent = isLight ? 'Light' : 'Dark';
+      localStorage.setItem('theme', theme);
+    }
+    setTheme(localStorage.getItem('theme') || 'dark');
+
+    themeBtn.addEventListener('click', () => {
+      const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      setTheme(next);
+    });
+
+    // Active TOC highlight (IntersectionObserver)
+    const tocLinks = Array.from(document.querySelectorAll('#toc a'));
+    const sections = tocLinks.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+
+    const obs = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if(entry.isIntersecting){
+          tocLinks.forEach(a => a.classList.remove('active'));
+          const id = '#' + entry.target.id;
+          const active = tocLinks.find(a => a.getAttribute('href') === id);
+          if(active) active.classList.add('active');
+        }
+      });
+    }, { rootMargin: '-45% 0px -50% 0px', threshold: 0.01 });
+
+    sections.forEach(sec => obs.observe(sec));
+
+    // Mobile contents menu
+    const tocToggleBtn = document.getElementById('tocToggleBtn');
+    const sideMenu = document.getElementById('mobileToc');
+    const menuBackdrop = document.getElementById('menuBackdrop');
+
+    function closeTocMenu(){
+      sideMenu.classList.remove('open');
+      menuBackdrop.hidden = true;
+      tocToggleBtn.setAttribute('aria-expanded', 'false');
+      document.body.style.overflow = '';
+    }
+
+    function openTocMenu(){
+      sideMenu.classList.add('open');
+      menuBackdrop.hidden = false;
+      tocToggleBtn.setAttribute('aria-expanded', 'true');
+      document.body.style.overflow = 'hidden';
+    }
+
+    tocToggleBtn.addEventListener('click', () => {
+      const isOpen = sideMenu.classList.contains('open');
+      if(isOpen){
+        closeTocMenu();
+      }else{
+        openTocMenu();
+      }
+    });
+
+    menuBackdrop.addEventListener('click', closeTocMenu);
+
+    tocLinks.forEach(link => {
+      link.addEventListener('click', () => {
+        if(window.matchMedia('(max-width: 768px)').matches){
+          closeTocMenu();
+        }
+      });
+    });
+
+    window.addEventListener('resize', () => {
+      if(window.innerWidth > 768){
+        closeTocMenu();
+      }
+    });
+
+    window.addEventListener('keydown', (e) => {
+      if(e.key === 'Escape'){
+        closeTocMenu();
+      }
+    });
+  </script>
+</body>
+</html>
