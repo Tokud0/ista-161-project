@@ -132,6 +132,30 @@
       overflow:hidden;
       position:relative;
     }
+
+    /* HERO BACKGROUND IMAGE (added) */
+    .hero::before{
+      content:"";
+      position:absolute;
+      inset:0;
+      background:
+        linear-gradient(180deg, rgba(11,16,32,.78), rgba(11,16,32,.35));      opacity:.62;
+      pointer-events:none;
+      z-index:1;
+    }
+
+    .hero-grid{
+      display:grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap:16px;
+      align-items:center;
+      position:relative;
+      z-index:2;
+    }
+    .hero-content{
+      position:relative;
+      z-index:2;
+    }
     .hero::after{
       content:"";
       position:absolute; right:-140px; top:-140px;
@@ -139,6 +163,7 @@
       background: radial-gradient(circle at 30% 30%, rgba(124,92,255,.35), transparent 60%);
       filter: blur(2px);
       transform: rotate(12deg);
+      z-index:1;
     }
     .pill{
       display:inline-flex; gap:8px; align-items:center;
@@ -163,6 +188,49 @@
       margin-top:14px;
       display:flex; flex-wrap:wrap;
       gap:10px;
+    }
+    .hero-visual{
+      border:1px solid var(--border);
+      border-radius:16px;
+      background: linear-gradient(165deg, rgba(124,92,255,.25), rgba(61,214,195,.16));
+      padding:14px;
+      position:relative;
+      overflow:hidden;
+      z-index:2;
+    }
+    .hero-visual::before{
+      content:"";
+      position:absolute;
+      inset:auto -40px -48px auto;
+      width:180px;
+      height:180px;
+      border-radius:50%;
+      background: radial-gradient(circle, rgba(61,214,195,.38), rgba(61,214,195,0) 62%);
+      pointer-events:none;
+    }
+    .hero-svg{
+      width:100%;
+      height:auto;
+      display:block;
+      margin-bottom:12px;
+      filter: drop-shadow(0 12px 20px rgba(0,0,0,.2));
+    }
+    .palette{
+      display:flex;
+      gap:8px;
+    }
+    .swatch{
+      flex:1;
+      border-radius:999px;
+      height:10px;
+      border:1px solid rgba(255,255,255,.22);
+    }
+    .swatch.a{background:#7c5cff}
+    .swatch.b{background:#3dd6c3}
+    .swatch.c{background:#7bd88f}
+    .swatch.d{background:#ffb347}
+    [data-theme="light"] .swatch{
+      border-color: rgba(15,23,42,.18);
     }
     .tag{
       border:1px solid var(--border);
@@ -261,11 +329,34 @@
       gap:16px;
     }
     .card{
+      --toneA: var(--accent);
+      --toneB: var(--accent2);
       border:1px solid var(--border);
       border-radius: var(--radius);
       background: var(--panel);
       box-shadow: var(--shadow);
       padding:18px 18px;
+      position: relative;
+      overflow: hidden;
+    }
+    .card::before{
+      content:"";
+      position:absolute;
+      inset:0 0 auto 0;
+      height:4px;
+      background: linear-gradient(90deg, var(--toneA), var(--toneB));
+      opacity:.95;
+    }
+    .card::after{
+      content:"";
+      position:absolute;
+      right:-90px;
+      top:-100px;
+      width:190px;
+      height:190px;
+      border-radius:50%;
+      background: radial-gradient(circle, color-mix(in srgb, var(--toneA) 38%, transparent), transparent 65%);
+      pointer-events:none;
     }
     .card h2{
       margin:0 0 8px;
@@ -287,19 +378,65 @@
     }
     .quote{
       margin-top:12px;
-      border-left: 3px solid rgba(124,92,255,.55);
+      border-left: 3px solid color-mix(in srgb, var(--toneA) 75%, white);
       padding: 10px 12px;
-      background: rgba(124,92,255,.08);
+      background: color-mix(in srgb, var(--toneA) 16%, transparent);
       border-radius: 12px;
       color: var(--muted);
       font-style: italic;
     }
+
+    .topic-media{
+      margin: 12px 0 8px;
+      border:1px solid var(--border);
+      border-radius: 14px;
+      overflow:hidden;
+      background: rgba(255,255,255,.03);
+    }
+    .topic-media img{
+      width:100%;
+      display:block;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      filter: saturate(1.03) contrast(1.03);
+    }
+    .topic-media span{
+      display:block;
+      padding:8px 10px;
+      font-size:12px;
+      color: var(--faint);
+      border-top:1px solid var(--border);
+      background: rgba(255,255,255,.02);
+    }
+
+    /* Section tones */
+    #intro{--toneA:#22d3ee; --toneB:#5b8dff}
+    #week1{--toneA:#7c5cff; --toneB:#ff8a5b}
+    #week2{--toneA:#14b8a6; --toneB:#22c55e}
+    #week3{--toneA:#06b6d4; --toneB:#38bdf8}
+    #week4{--toneA:#f97316; --toneB:#eab308}
+    #week5{--toneA:#ef4444; --toneB:#f59e0b}
+    #week6{--toneA:#10b981; --toneB:#3b82f6}
+    #conclusion{--toneA:#a855f7; --toneB:#06b6d4}
+
+    /* SECTION TITLE COLOR DOT (added) */
     .section-title{
       margin:0 0 10px;
       font-size: 13px;
       letter-spacing:.12em;
       text-transform: uppercase;
       color: var(--muted);
+      display:flex;
+      align-items:center;
+      gap:10px;
+    }
+    .section-title::before{
+      content:"";
+      width:10px;
+      height:10px;
+      border-radius:999px;
+      background: linear-gradient(135deg, var(--toneA), var(--toneB));
+      box-shadow: 0 0 18px color-mix(in srgb, var(--toneA) 45%, transparent);
     }
 
     /* Footer */
@@ -341,6 +478,9 @@
         margin-top: 10px;
         padding: 20px 14px;
       }
+      .hero-grid{
+        grid-template-columns: 1fr;
+      }
       .hero h1{
         margin-top: 10px;
         font-size: 28px;
@@ -353,11 +493,17 @@
         font-size: 12px;
         padding: 5px 8px;
       }
+      .hero-visual{
+        padding: 10px;
+      }
       .card{
         padding: 14px 12px;
       }
       .card h2{
         font-size: 18px;
+      }
+      .topic-media span{
+        font-size: 11px;
       }
       .side{
         display: none;
@@ -480,15 +626,42 @@
 
   <div class="wrap" id="top">
     <header class="hero">
-      <div class="pill">Spring 2026 • ISTA 161</div>
-      <h1>Comprehensive Portfolio</h1>
-      <p>
-        Exploring ethics, data, and responsibility across the data lifecycle - from digitization to long-term preservation.
-      </p>
-      <div class="hero-meta">
-        <div class="tag"><b>Prepared by:</b> Danil Chaikin</div>
-        <div class="tag"><b>Location:</b> Petropavlovsk, Kazakhstan</div>
-        <div class="tag"><b>Focus:</b> Data Ethics • Privacy • Accountability</div>
+      <div class="hero-grid">
+        <div class="hero-content">
+          <div class="pill">Spring 2026 • ISTA 161</div>
+          <h1>Comprehensive Portfolio</h1>
+          <p>
+            Exploring ethics, data, and responsibility across the data lifecycle - from digitization to long-term preservation.
+          </p>
+          <div class="hero-meta">
+            <div class="tag"><b>Prepared by:</b> Danil Chaikin</div>
+            <div class="tag"><b>Location:</b> Petropavlovsk, Kazakhstan</div>
+            <div class="tag"><b>Focus:</b> Data Ethics • Privacy • Accountability</div>
+          </div>
+        </div>
+        <div class="hero-visual" aria-hidden="true">
+          <svg class="hero-svg" viewBox="0 0 320 190" role="img">
+            <defs>
+              <linearGradient id="g1" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#7c5cff" />
+                <stop offset="100%" stop-color="#3dd6c3" />
+              </linearGradient>
+            </defs>
+            <rect x="20" y="20" width="280" height="150" rx="20" fill="rgba(15,23,42,0.22)" stroke="rgba(255,255,255,0.34)" />
+            <circle cx="90" cy="96" r="34" fill="url(#g1)" opacity="0.94" />
+            <rect x="132" y="72" width="140" height="13" rx="6.5" fill="rgba(255,255,255,.82)" />
+            <rect x="132" y="94" width="115" height="9" rx="4.5" fill="rgba(255,255,255,.56)" />
+            <rect x="132" y="111" width="90" height="9" rx="4.5" fill="rgba(255,255,255,.42)" />
+            <circle cx="258" cy="128" r="14" fill="#7bd88f" />
+            <circle cx="282" cy="51" r="8" fill="#ffb347" />
+          </svg>
+          <div class="palette">
+            <span class="swatch a"></span>
+            <span class="swatch b"></span>
+            <span class="swatch c"></span>
+            <span class="swatch d"></span>
+          </div>
+        </div>
       </div>
     </header>
 
@@ -506,6 +679,9 @@
           <a href="#week6"><span>Week 6</span> <span class="dot"></span></a>
           <a href="#conclusion"><span>Conclusion</span> <span class="dot"></span></a>
         </div>
+        <div class="hint">
+          Tip: Use the theme toggle (top right) and scroll to watch the progress bar.
+        </div>
       </aside>
 
       <!-- Main -->
@@ -516,6 +692,10 @@
           <p>
             Throughout this semester in ISTA 161, I have come to understand that ethics is not a separate topic from technology, but something embedded in every stage of digital systems. From the moment data is created and collected to the point where it is preserved or permanently destroyed, ethical considerations shape how responsibly we operate in the digital world.
           </p>
+          <div class="topic-media">
+            <img src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=2200&q=70" alt="Abstract digital network representing ethical decisions in technology." loading="lazy" referrerpolicy="no-referrer" />
+            <span>Digital ethics as a core layer of system design.</span>
+          </div>
           <p>
             As a programming student from Petropavlovsk, Kazakhstan, technology plays a central role in both my academic and everyday life. I work with data, software systems, and digital platforms regularly, which makes questions about privacy, accountability, and fairness practical concerns. This course allowed me to connect theoretical readings with real technological practices such as artificial intelligence, data cleaning, regulation, research integrity, and long-term preservation.
           </p>
@@ -536,6 +716,7 @@
           <p>
             My name is Danil, and I am from Petropavlovsk, Kazakhstan. I am currently in my third year of a programming program, and I am particularly interested in software development and data analysis. Technology plays a key role in my studies and daily life. As a student, I spend a lot of time on projects, writing code, and learning new tools that I can use professionally.
           </p>
+          
           <p>
             According to Brennen and Kreiss, digitization is the process of converting analog information into digital format while preserving its content. Digitalization refers to broader social and organizational change caused by technology. In my life, scanning a paper document into PDF is digitization, while the transition from traditional to distance learning is digitalization.
           </p>
@@ -555,6 +736,10 @@
           <p>
             According to Gutman and Goldmeier, data can be understood as raw facts and observations that become useful only after proper organization and analysis in context. This definition matches my experience: raw data alone has limited value if we do not know how to interpret or apply it.
           </p>
+          <div class="topic-media">
+            <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=2200&q=70" alt="Analytics dashboard representing data science and lifecycle thinking." loading="lazy" referrerpolicy="no-referrer" />
+            <span>Data gains value through context, structure, and analysis.</span>
+          </div>
           <p>
             In personal projects, I worked with user profiles, activity logs, and structured records. These experiences showed me that data is not only numbers and symbols, but also a representation of real people, actions, and decisions. Berman and co-authors describe data science as a field combining analytics, technology, and domain expertise to create value from data.
           </p>
@@ -574,6 +759,10 @@
           <p>
             Data cleaning is the process of identifying, correcting, and managing errors to make datasets accurate, consistent, and suitable for analysis. In practice, this includes missing values, duplicates, outliers, and inconsistent entries. The goal is not to make data perfect, but to make conclusions reliable and valid.
           </p>
+          <div class="topic-media">
+            <img src="https://images.unsplash.com/photo-1545239351-1141bd82e8a6?auto=format&fit=crop&w=2200&q=70" alt="Spreadsheet and code workflow representing data quality checks." loading="lazy" referrerpolicy="no-referrer" />
+            <span>Clean data is both a technical and ethical requirement.</span>
+          </div>
           <p>
             Van den Broeck et al. describe three phases: screening, diagnostic, and treatment. Screening identifies potential problems; diagnostic explains why they occurred; treatment determines how to address them. This sequence matters because different data errors require different solutions and different levels of caution.
           </p>
@@ -593,6 +782,10 @@
           <p>
             The GDPR is an EU law designed to protect personal and sensitive data by requiring transparency, accountability, and user consent. I consider the right to be forgotten especially important because digital traces can remain online indefinitely and affect future opportunities. This right strengthens user control in digital environments.
           </p>
+          <div class="topic-media">
+            <img src="https://images.unsplash.com/photo-1614064641938-3bbee52942c7?auto=format&fit=crop&w=2200&q=70" alt="Cybersecurity lock symbolizing privacy rights and GDPR protections." loading="lazy" referrerpolicy="no-referrer" />
+            <span>Privacy rights and accountability as practical safeguards.</span>
+          </div>
           <p>
             Law and ethics overlap but are not identical. Law establishes enforceable minimum standards, while ethics asks what is morally right, even when an action is legally permitted. A company can legally collect data while still being ethically problematic if users do not fully understand what they are consenting to.
           </p>
@@ -612,6 +805,10 @@
           <p>
             The most troubling unethical research practice for me is data falsification or fabrication. It directly damages scientific trust and reproducibility because researchers intentionally present false evidence. This can mislead other scholars, policymakers, and the public, and can influence decisions long after publication.
           </p>
+          <div class="topic-media">
+            <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=2200&q=70" alt="Research workspace representing integrity and transparent reporting." loading="lazy" referrerpolicy="no-referrer" />
+            <span>Research integrity depends on honest methods and reporting.</span>
+          </div>
           <p>
             Informed consent is another central principle. Participants should know the purpose, risks, and conditions of a study before agreeing. In digital contexts this is especially important, because personal data can be redistributed or repurposed. Useful outcomes do not justify bypassing consent.
           </p>
@@ -631,6 +828,10 @@
           <p>
             Preservation in data curation means maintaining not only files, but also long-term usability, context, and integrity. It requires planning in advance: choosing durable formats, documenting metadata, and following repository standards so data remains understandable for future users.
           </p>
+          <div class="topic-media">
+            <img src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=2200&q=70" alt="Server racks representing long-term digital preservation infrastructure." loading="lazy" referrerpolicy="no-referrer" />
+            <span>Preservation, migration, and responsible deletion in one lifecycle.</span>
+          </div>
           <p>
             Format migration is a practical method for long-term access. As technology evolves, older formats may become unreadable, so organizations periodically migrate data to sustainable standards such as CSV, XML, or archival document formats. This process must be controlled carefully to avoid losing metadata or detail.
           </p>
